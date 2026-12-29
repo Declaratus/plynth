@@ -33,6 +33,12 @@ updates:
     labels:
       - dependencies
       - ci
+    # CodeQL's init and analyze steps fail unless both run the same version, so
+    # update them in one pull request.
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action*"
     commit-message:
       prefix: ci
       include: scope
